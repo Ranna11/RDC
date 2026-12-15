@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>中心仓品类品牌规划</title>
-  <link rel="stylesheet" href="styles.css?v=20260804172714">
+  <link rel="stylesheet" href="styles.css?v=20261215104157">
 </head>
 <body>
   <header class="app-header">
@@ -32,7 +32,7 @@
         <label class="metric-select">
           <span>视角</span>
           <select id="viewSelect">
-            <option value="manager">品类经理输出</option>
+            <option value="adjustment" selected>2026年12月调整</option>
             <option value="system">数据逻辑输出</option>
             <option value="final">最终备货方案</option>
           </select>
@@ -48,11 +48,23 @@
 
     <section class="summary-strip" aria-label="摘要">
       <div class="metric metric-cost"><label>当前库存成本</label><span id="currentInventoryCost">0</span></div>
-      <div class="metric metric-target"><label>理论库存成本</label><span id="theoreticalInventoryCost">0</span></div>
-      <div class="metric metric-alert"><label>库存优化空间</label><span id="inventoryGap">0</span></div>
-      <div class="metric metric-muted"><label>其他库存成本（品牌为其他）</label><span id="otherBrandInventoryCost">0</span></div>
-      <div class="metric metric-sales"><label>近90天销售成本</label><span id="salesCost90">0</span></div>
-      <div class="metric metric-order"><label>近90天订货成本</label><span id="orderCost90">0</span></div>
+      <div class="metric metric-target">
+        <label>理论库存成本</label><span id="theoreticalInventoryCost">0</span>
+        <small class="metric-note">2027 年预算暂估</small>
+      </div>
+      <div class="metric metric-alert">
+        <label>库存优化空间</label><span id="inventoryGap">0</span>
+        <dl class="metric-breakdown">
+          <div><dt>不健康库存清零</dt><dd id="unhealthyInventoryGap">0</dd></div>
+          <div><dt>达到目标周转</dt><dd id="turnoverInventoryGap">0</dd></div>
+        </dl>
+      </div>
+      <div class="metric metric-muted">
+        <label>不健康库存成本（不含异常冻结）</label><span id="unhealthyInventoryCost">0</span>
+        <small class="metric-note">源表未单列异常冻结</small>
+      </div>
+      <div class="metric metric-sales"><label>近90天月均销售成本</label><span id="monthlySalesCost90">0</span></div>
+      <div class="metric metric-order"><label>近90天月均订货成本</label><span id="monthlyOrderCost90">0</span></div>
       <div class="metric metric-turnover"><label>销售周转天数</label><span id="salesTurnoverDays">0</span></div>
       <div class="metric metric-outbound"><label>出库周转天数</label><span id="outboundTurnoverDays">0</span></div>
     </section>
@@ -64,6 +76,7 @@
         <span><i class="dot stock"></i>备货</span>
         <span><i class="dot no-stock"></i>不备货</span>
         <span><i class="dot adjusted"></i>与品类经理规划不一致</span>
+        <span id="planDifferenceLegend" class="plan-status-difference">红字：两版备货方案不一致</span>
       </div>
       </div>
       <div class="table-wrap">
@@ -86,6 +99,6 @@
   </aside>
   <div id="panelBackdrop" class="panel-backdrop"></div>
 
-  <script src="app.js?v=20261201114206"></script>
+  <script src="app.js?v=20261215104157"></script>
 </body>
 </html>
